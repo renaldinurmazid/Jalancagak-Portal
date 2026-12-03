@@ -1,4 +1,5 @@
 import type { Auth } from '@/types/auth';
+import type { CmsShared } from '@/types/cms';
 import type { PortalShared } from '@/types/portal';
 
 declare module 'react' {
@@ -14,6 +15,7 @@ declare module '@inertiajs/core' {
             auth: Auth;
             sidebarOpen: boolean;
             portal: PortalShared;
+            cms: CmsShared | null;
             [key: string]: unknown;
         };
     }

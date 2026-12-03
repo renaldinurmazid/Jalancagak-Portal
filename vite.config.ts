@@ -13,10 +13,7 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.tsx'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
-                // Font portal berita.
+                // Inter untuk teks, Poppins untuk judul.
                 bunny('Inter', {
                     weights: [400, 500, 600, 700],
                 }),

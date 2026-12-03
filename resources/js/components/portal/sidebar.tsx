@@ -1,10 +1,13 @@
 import { Link } from '@inertiajs/react';
+import AdImage from '@/components/portal/ad';
 import { Meta } from '@/components/portal/article-cards';
+import { NewsletterCard } from '@/components/portal/newsletter';
+import type { NewsletterSource } from '@/components/portal/newsletter';
 import SectionHeading from '@/components/portal/section-heading';
 import { cn } from '@/lib/utils';
 import { show, tag as tagRoute } from '@/routes/news';
 import { contact } from '@/routes/pages';
-import type { ArticleCard, Tag } from '@/types/portal';
+import type { Ad, ArticleCard, SidebarProps, Tag } from '@/types/portal';
 
 export function Trending({ articles }: { articles: ArticleCard[] }) {
     return (
@@ -58,7 +61,12 @@ export function TagList({ tags, active }: { tags: Tag[]; active?: string }) {
     );
 }
 
-export function AdBox() {
+/** Slot 368 × 300; ajakan beriklan bila belum ada materi. */
+export function AdBox({ ad }: { ad: Ad | null }) {
+    if (ad) {
+        return <AdImage ad={ad} className="aspect-[368/300] w-full" />;
+    }
+
     return (
         <aside className="flex h-[300px] flex-col items-center justify-center rounded border border-gray-200 bg-surface text-center">
             <span className="text-[11px] text-gray-500">IKLAN</span>
@@ -74,6 +82,27 @@ export function AdBox() {
             >
                 Hubungi Kami
             </Link>
+        </aside>
+    );
+}
+
+/** Kolom samping halaman berita. */
+export function NewsSidebar({
+    trending,
+    popularTags,
+    sidebarAds,
+    activeTag,
+    source,
+}: SidebarProps & { activeTag?: string; source: NewsletterSource }) {
+    return (
+        <aside className="space-y-8">
+            {trending.length > 0 && <Trending articles={trending} />}
+            {popularTags.length > 0 && (
+                <PopularTags tags={popularTags} active={activeTag} />
+            )}
+            <AdBox ad={sidebarAds.top} />
+            <NewsletterCard source={source} />
+            {sidebarAds.bottom && <AdBox ad={sidebarAds.bottom} />}
         </aside>
     );
 }

@@ -1,45 +1,35 @@
+import { usePage } from '@inertiajs/react';
 import { home } from '@/routes';
 import { photos, videos } from '@/routes/gallery';
 import { category, latest } from '@/routes/news';
-import {
-    about,
-    contact,
-    disclaimer,
-    editorial,
-    guidelines,
-    privacy,
-} from '@/routes/pages';
 
-export const mainLinks = [
-    { key: 'home', label: 'Beranda', href: home() },
-    { key: 'jawa-barat', label: 'Jawa Barat', href: category('jawa-barat') },
-    { key: 'nasional', label: 'Nasional', href: category('nasional') },
-    { key: 'ekonomi', label: 'Ekonomi', href: category('ekonomi') },
-    { key: 'olahraga', label: 'Olahraga', href: category('olahraga') },
-    { key: 'foto', label: 'Foto', href: photos() },
-    { key: 'video', label: 'Video', href: videos() },
-];
+/** Jumlah rubrik di bilah navigasi dan di footer; sisanya ada di menu samping. */
+const NAV_CATEGORIES = 4;
+const FOOTER_CATEGORIES = 6;
 
-export const categoryLinks = [
-    { label: 'Jawa Barat', href: category('jawa-barat') },
-    { label: 'Nasional', href: category('nasional') },
-    { label: 'Ekonomi', href: category('ekonomi') },
-    { label: 'Olahraga', href: category('olahraga') },
-    { label: 'Teknologi', href: category('teknologi') },
-    { label: 'Wisata', href: category('wisata') },
-];
+/** Tautan navigasi dari rubrik dan halaman yang diatur di CMS. */
+export function usePortalLinks() {
+    const { categories, pages } = usePage().props.portal;
+    const categoryLinks = categories.map((item) => ({
+        key: item.slug,
+        label: item.name,
+        href: category.url(item.slug),
+    }));
 
-export const infoLinks = [
-    { label: 'Tentang Kami', href: about() },
-    { label: 'Redaksi', href: editorial() },
-    { label: 'Kontak Kami', href: contact() },
-    { label: 'Pedoman Media Siber', href: guidelines() },
-    { label: 'Disclaimer', href: disclaimer() },
-    { label: 'Kebijakan Privasi', href: privacy() },
-];
-
-export const bottomLinks = [
-    { label: 'Berita Terbaru', href: latest() },
-    { label: 'Galeri Foto', href: photos() },
-    { label: 'Galeri Video', href: videos() },
-];
+    return {
+        mainLinks: [
+            { key: 'home', label: 'Beranda', href: home.url() },
+            ...categoryLinks.slice(0, NAV_CATEGORIES),
+            { key: 'foto', label: 'Foto', href: photos.url() },
+            { key: 'video', label: 'Video', href: videos.url() },
+        ],
+        categoryLinks,
+        footerCategoryLinks: categoryLinks.slice(0, FOOTER_CATEGORIES),
+        infoLinks: pages,
+        bottomLinks: [
+            { label: 'Berita Terbaru', href: latest.url() },
+            { label: 'Galeri Foto', href: photos.url() },
+            { label: 'Galeri Video', href: videos.url() },
+        ],
+    };
+}

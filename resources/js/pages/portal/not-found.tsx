@@ -71,16 +71,21 @@ export default function NotFound({
                 </div>
             </div>
 
-            <div className="bg-surface py-11">
-                <div className={container}>
-                    <SectionHeading>Mungkin Anda Mencari</SectionHeading>
-                    <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                        {suggestions.map((article) => (
-                            <GridCard key={article.slug} article={article} />
-                        ))}
+            {suggestions.length > 0 && (
+                <div className="bg-surface py-11">
+                    <div className={container}>
+                        <SectionHeading>Mungkin Anda Mencari</SectionHeading>
+                        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                            {suggestions.map((article) => (
+                                <GridCard
+                                    key={article.slug}
+                                    article={article}
+                                />
+                            ))}
+                        </div>
                     </div>
                 </div>
-            </div>
+            )}
         </>
     );
 }

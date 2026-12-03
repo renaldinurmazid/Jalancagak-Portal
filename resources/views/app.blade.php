@@ -26,13 +26,19 @@
             }
 
             html.dark {
-                background-color: oklch(0.145 0 0);
+                background-color: #111a15;
             }
         </style>
 
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        @php($favicon = rescue(fn () => \App\Support\Portal\SiteSettings::load()->imageUrl('branding.favicon'), null, false))
+        @if ($favicon)
+            <link rel="icon" href="{{ $favicon }}">
+            <link rel="apple-touch-icon" href="{{ $favicon }}">
+        @else
+            <link rel="icon" href="/favicon.ico" sizes="any">
+            <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+            <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        @endif
 
         @fonts
 

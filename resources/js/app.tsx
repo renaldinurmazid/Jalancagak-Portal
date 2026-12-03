@@ -10,10 +10,18 @@ import SettingsLayout from '@/layouts/settings/layout';
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 void createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
+    title: (title) => {
+        if (!title) {
+            return appName;
+        }
+
+        // Judul SEO beranda sudah memuat nama situs.
+        return title.includes(appName) ? title : `${title} - ${appName}`;
+    },
     layout: (name) => {
         switch (true) {
             case name === 'welcome':
+            case name === 'portal/maintenance':
                 return null;
             case name.startsWith('portal/'):
                 return PortalLayout;

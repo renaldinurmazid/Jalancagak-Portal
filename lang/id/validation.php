@@ -1,0 +1,47 @@
+<?php
+
+// Pesan validasi yang dipakai formulir CMS.
+return [
+    'accepted' => ':Attribute harus dicentang.',
+    'after' => ':Attribute harus setelah :date.',
+    'alpha_dash' => ':Attribute hanya boleh berisi huruf, angka, tanda hubung, dan garis bawah.',
+    'array' => ':Attribute harus berupa daftar.',
+    'boolean' => ':Attribute harus ya atau tidak.',
+    'date' => ':Attribute bukan tanggal yang valid.',
+    'distinct' => ':Attribute tidak boleh ganda.',
+    'email' => ':Attribute harus berupa alamat email yang valid.',
+    'enum' => 'Pilihan :attribute tidak valid.',
+    'exists' => 'Pilihan :attribute tidak valid.',
+    'file' => ':Attribute harus berupa berkas.',
+    'image' => ':Attribute harus berupa gambar.',
+    'in' => 'Pilihan :attribute tidak valid.',
+    'integer' => ':Attribute harus berupa angka bulat.',
+    'lowercase' => ':Attribute harus huruf kecil.',
+    'max' => [
+        'array' => ':Attribute maksimal :max item.',
+        'file' => ':Attribute maksimal :max kilobyte.',
+        'numeric' => ':Attribute maksimal :max.',
+        'string' => ':Attribute maksimal :max karakter.',
+    ],
+    'mimes' => ':Attribute harus berformat: :values.',
+    'min' => [
+        'array' => ':Attribute minimal :min item.',
+        'file' => ':Attribute minimal :min kilobyte.',
+        'numeric' => ':Attribute minimal :min.',
+        'string' => ':Attribute minimal :min karakter.',
+    ],
+    'not_in' => 'Pilihan :attribute tidak valid.',
+    'password' => [
+        'letters' => ':Attribute harus mengandung huruf.',
+        'mixed' => ':Attribute harus mengandung huruf besar dan kecil.',
+        'numbers' => ':Attribute harus mengandung angka.',
+        'symbols' => ':Attribute harus mengandung simbol.',
+        'uncompromised' => ':Attribute pernah bocor, gunakan yang lain.',
+    ],
+    'regex' => 'Format :attribute tidak valid.',
+    'required' => ':Attribute wajib diisi.',
+    'string' => ':Attribute harus berupa teks.',
+    'unique' => ':Attribute sudah dipakai.',
+    'uploaded' => ':Attribute gagal diunggah.',
+    'url' => ':Attribute harus berupa alamat https yang valid.',
+];

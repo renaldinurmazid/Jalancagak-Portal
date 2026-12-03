@@ -1,12 +1,11 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ListCard } from '@/components/portal/article-cards';
-import { NewsletterCard } from '@/components/portal/newsletter';
 import PageHero from '@/components/portal/page-hero';
-import { AdBox, PopularTags, Trending } from '@/components/portal/sidebar';
+import { NewsSidebar } from '@/components/portal/sidebar';
 import { container } from '@/lib/portal';
 import { cn } from '@/lib/utils';
-import type { ArticleCard, Tag } from '@/types/portal';
+import type { ArticleCard, SidebarProps } from '@/types/portal';
 
 type Sort = 'terbaru' | 'terpopuler';
 
@@ -18,7 +17,7 @@ type Pagination = {
     total: number;
 };
 
-type Props = {
+type Props = SidebarProps & {
     breadcrumb: string;
     heading: string;
     description: string;
@@ -28,8 +27,6 @@ type Props = {
     sort: Sort;
     articles: ArticleCard[];
     pagination: Pagination;
-    trending: ArticleCard[];
-    popularTags: Tag[];
 };
 
 /** Nomor halaman dengan elipsis, mis. 1 2 3 … 12. */
@@ -53,8 +50,7 @@ export default function NewsList({
     sort,
     articles,
     pagination,
-    trending,
-    popularTags,
+    ...sidebar
 }: Props) {
     const url = (page: number, order: Sort = sort) => {
         const query = new URLSearchParams();
@@ -185,12 +181,11 @@ export default function NewsList({
                     )}
                 </div>
 
-                <aside className="space-y-8">
-                    <Trending articles={trending} />
-                    <PopularTags tags={popularTags} active={activeTag} />
-                    <AdBox />
-                    <NewsletterCard />
-                </aside>
+                <NewsSidebar
+                    {...sidebar}
+                    activeTag={activeTag}
+                    source="daftar"
+                />
             </div>
         </>
     );

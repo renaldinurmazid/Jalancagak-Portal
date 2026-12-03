@@ -1,31 +1,24 @@
 import { Head, Link } from '@inertiajs/react';
-import { useState } from 'react';
 import { chipClass } from '@/components/portal/chip';
-import { NewsletterCard } from '@/components/portal/newsletter';
+import LoadMore from '@/components/portal/load-more';
 import PageHero from '@/components/portal/page-hero';
-import { AdBox, PopularTags, Trending } from '@/components/portal/sidebar';
-import { buttonClass, container } from '@/lib/portal';
+import { NewsSidebar } from '@/components/portal/sidebar';
+import { container } from '@/lib/portal';
 import { cn } from '@/lib/utils';
 import { latest, show } from '@/routes/news';
-import type { ArticleCard, Tag } from '@/types/portal';
+import type { ArticleCard, SidebarProps, Tag } from '@/types/portal';
 
 type TimelineArticle = ArticleCard & { dayLabel: string };
 
-type Props = {
+type Props = SidebarProps & {
     category: string;
     categories: Tag[];
     articles: TimelineArticle[];
-    trending: ArticleCard[];
-    popularTags: Tag[];
+    nextShown: number | null;
 };
 
-const INITIAL = 7;
-const STEP = 5;
-
 function Timeline({ articles }: { articles: TimelineArticle[] }) {
-    const [limit, setLimit] = useState(INITIAL);
-    const shown = articles.slice(0, limit);
-    const days = [...new Set(shown.map((article) => article.dayLabel))];
+    const days = [...new Set(articles.map((article) => article.dayLabel))];
 
     if (articles.length === 0) {
         return (
@@ -46,7 +39,7 @@ function Timeline({ articles }: { articles: TimelineArticle[] }) {
                         <span className="h-px flex-1 bg-gray-200" />
                     </div>
                     <ol className="mt-6 space-y-6">
-                        {shown
+                        {articles
                             .filter((article) => article.dayLabel === day)
                             .map((article) => (
                                 <li
@@ -89,17 +82,6 @@ function Timeline({ articles }: { articles: TimelineArticle[] }) {
                     </ol>
                 </section>
             ))}
-            {limit < articles.length && (
-                <div className="text-center">
-                    <button
-                        type="button"
-                        className={buttonClass}
-                        onClick={() => setLimit((value) => value + STEP)}
-                    >
-                        Muat Lebih Banyak
-                    </button>
-                </div>
-            )}
         </>
     );
 }
@@ -108,8 +90,8 @@ export default function Latest({
     category,
     categories,
     articles,
-    trending,
-    popularTags,
+    nextShown,
+    ...sidebar
 }: Props) {
     const filters = [{ name: 'Semua', slug: '' }, ...categories];
 
@@ -142,14 +124,10 @@ export default function Latest({
 
                 <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_368px]">
                     <div className="min-w-0">
-                        <Timeline key={category} articles={articles} />
+                        <Timeline articles={articles} />
+                        <LoadMore next={nextShown} only={['articles']} />
                     </div>
-                    <aside className="space-y-8">
-                        <Trending articles={trending} />
-                        <PopularTags tags={popularTags} />
-                        <AdBox />
-                        <NewsletterCard />
-                    </aside>
+                    <NewsSidebar {...sidebar} source="daftar" />
                 </div>
             </div>
         </>

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\Portal\NewsController::latest
-* @see app/Http/Controllers/Portal/NewsController.php:21
+* @see app/Http/Controllers/Portal/NewsController.php:26
 * @route '/berita-terbaru'
 */
 export const latest = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ latest.definition = {
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::latest
-* @see app/Http/Controllers/Portal/NewsController.php:21
+* @see app/Http/Controllers/Portal/NewsController.php:26
 * @route '/berita-terbaru'
 */
 latest.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ latest.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::latest
-* @see app/Http/Controllers/Portal/NewsController.php:21
+* @see app/Http/Controllers/Portal/NewsController.php:26
 * @route '/berita-terbaru'
 */
 latest.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ latest.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::latest
-* @see app/Http/Controllers/Portal/NewsController.php:21
+* @see app/Http/Controllers/Portal/NewsController.php:26
 * @route '/berita-terbaru'
 */
 latest.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ latest.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::latest
-* @see app/Http/Controllers/Portal/NewsController.php:21
+* @see app/Http/Controllers/Portal/NewsController.php:26
 * @route '/berita-terbaru'
 */
 const latestForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const latestForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::latest
-* @see app/Http/Controllers/Portal/NewsController.php:21
+* @see app/Http/Controllers/Portal/NewsController.php:26
 * @route '/berita-terbaru'
 */
 latestForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ latestForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::latest
-* @see app/Http/Controllers/Portal/NewsController.php:21
+* @see app/Http/Controllers/Portal/NewsController.php:26
 * @route '/berita-terbaru'
 */
 latestForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -82,7 +82,7 @@ latest.form = latestForm
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::show
-* @see app/Http/Controllers/Portal/NewsController.php:45
+* @see app/Http/Controllers/Portal/NewsController.php:49
 * @route '/berita/{slug}'
 */
 export const show = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -97,7 +97,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::show
-* @see app/Http/Controllers/Portal/NewsController.php:45
+* @see app/Http/Controllers/Portal/NewsController.php:49
 * @route '/berita/{slug}'
 */
 show.url = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -124,7 +124,7 @@ show.url = (args: { slug: string | number } | [slug: string | number ] | string 
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::show
-* @see app/Http/Controllers/Portal/NewsController.php:45
+* @see app/Http/Controllers/Portal/NewsController.php:49
 * @route '/berita/{slug}'
 */
 show.get = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -134,7 +134,7 @@ show.get = (args: { slug: string | number } | [slug: string | number ] | string 
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::show
-* @see app/Http/Controllers/Portal/NewsController.php:45
+* @see app/Http/Controllers/Portal/NewsController.php:49
 * @route '/berita/{slug}'
 */
 show.head = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -144,7 +144,7 @@ show.head = (args: { slug: string | number } | [slug: string | number ] | string
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::show
-* @see app/Http/Controllers/Portal/NewsController.php:45
+* @see app/Http/Controllers/Portal/NewsController.php:49
 * @route '/berita/{slug}'
 */
 const showForm = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -154,7 +154,7 @@ const showForm = (args: { slug: string | number } | [slug: string | number ] | s
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::show
-* @see app/Http/Controllers/Portal/NewsController.php:45
+* @see app/Http/Controllers/Portal/NewsController.php:49
 * @route '/berita/{slug}'
 */
 showForm.get = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -164,7 +164,7 @@ showForm.get = (args: { slug: string | number } | [slug: string | number ] | str
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::show
-* @see app/Http/Controllers/Portal/NewsController.php:45
+* @see app/Http/Controllers/Portal/NewsController.php:49
 * @route '/berita/{slug}'
 */
 showForm.head = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -181,7 +181,7 @@ show.form = showForm
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::category
-* @see app/Http/Controllers/Portal/NewsController.php:64
+* @see app/Http/Controllers/Portal/NewsController.php:75
 * @route '/kategori/{slug}'
 */
 export const category = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -196,7 +196,7 @@ category.definition = {
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::category
-* @see app/Http/Controllers/Portal/NewsController.php:64
+* @see app/Http/Controllers/Portal/NewsController.php:75
 * @route '/kategori/{slug}'
 */
 category.url = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -223,7 +223,7 @@ category.url = (args: { slug: string | number } | [slug: string | number ] | str
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::category
-* @see app/Http/Controllers/Portal/NewsController.php:64
+* @see app/Http/Controllers/Portal/NewsController.php:75
 * @route '/kategori/{slug}'
 */
 category.get = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -233,7 +233,7 @@ category.get = (args: { slug: string | number } | [slug: string | number ] | str
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::category
-* @see app/Http/Controllers/Portal/NewsController.php:64
+* @see app/Http/Controllers/Portal/NewsController.php:75
 * @route '/kategori/{slug}'
 */
 category.head = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -243,7 +243,7 @@ category.head = (args: { slug: string | number } | [slug: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::category
-* @see app/Http/Controllers/Portal/NewsController.php:64
+* @see app/Http/Controllers/Portal/NewsController.php:75
 * @route '/kategori/{slug}'
 */
 const categoryForm = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -253,7 +253,7 @@ const categoryForm = (args: { slug: string | number } | [slug: string | number ]
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::category
-* @see app/Http/Controllers/Portal/NewsController.php:64
+* @see app/Http/Controllers/Portal/NewsController.php:75
 * @route '/kategori/{slug}'
 */
 categoryForm.get = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -263,7 +263,7 @@ categoryForm.get = (args: { slug: string | number } | [slug: string | number ] |
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::category
-* @see app/Http/Controllers/Portal/NewsController.php:64
+* @see app/Http/Controllers/Portal/NewsController.php:75
 * @route '/kategori/{slug}'
 */
 categoryForm.head = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -280,7 +280,7 @@ category.form = categoryForm
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::tag
-* @see app/Http/Controllers/Portal/NewsController.php:81
+* @see app/Http/Controllers/Portal/NewsController.php:92
 * @route '/tag/{slug}'
 */
 export const tag = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -295,7 +295,7 @@ tag.definition = {
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::tag
-* @see app/Http/Controllers/Portal/NewsController.php:81
+* @see app/Http/Controllers/Portal/NewsController.php:92
 * @route '/tag/{slug}'
 */
 tag.url = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -322,7 +322,7 @@ tag.url = (args: { slug: string | number } | [slug: string | number ] | string |
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::tag
-* @see app/Http/Controllers/Portal/NewsController.php:81
+* @see app/Http/Controllers/Portal/NewsController.php:92
 * @route '/tag/{slug}'
 */
 tag.get = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -332,7 +332,7 @@ tag.get = (args: { slug: string | number } | [slug: string | number ] | string |
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::tag
-* @see app/Http/Controllers/Portal/NewsController.php:81
+* @see app/Http/Controllers/Portal/NewsController.php:92
 * @route '/tag/{slug}'
 */
 tag.head = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -342,7 +342,7 @@ tag.head = (args: { slug: string | number } | [slug: string | number ] | string 
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::tag
-* @see app/Http/Controllers/Portal/NewsController.php:81
+* @see app/Http/Controllers/Portal/NewsController.php:92
 * @route '/tag/{slug}'
 */
 const tagForm = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -352,7 +352,7 @@ const tagForm = (args: { slug: string | number } | [slug: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::tag
-* @see app/Http/Controllers/Portal/NewsController.php:81
+* @see app/Http/Controllers/Portal/NewsController.php:92
 * @route '/tag/{slug}'
 */
 tagForm.get = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -362,7 +362,7 @@ tagForm.get = (args: { slug: string | number } | [slug: string | number ] | stri
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::tag
-* @see app/Http/Controllers/Portal/NewsController.php:81
+* @see app/Http/Controllers/Portal/NewsController.php:92
 * @route '/tag/{slug}'
 */
 tagForm.head = (args: { slug: string | number } | [slug: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -379,7 +379,7 @@ tag.form = tagForm
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::search
-* @see app/Http/Controllers/Portal/NewsController.php:100
+* @see app/Http/Controllers/Portal/NewsController.php:109
 * @route '/cari'
 */
 export const search = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -394,7 +394,7 @@ search.definition = {
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::search
-* @see app/Http/Controllers/Portal/NewsController.php:100
+* @see app/Http/Controllers/Portal/NewsController.php:109
 * @route '/cari'
 */
 search.url = (options?: RouteQueryOptions) => {
@@ -403,7 +403,7 @@ search.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::search
-* @see app/Http/Controllers/Portal/NewsController.php:100
+* @see app/Http/Controllers/Portal/NewsController.php:109
 * @route '/cari'
 */
 search.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -413,7 +413,7 @@ search.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::search
-* @see app/Http/Controllers/Portal/NewsController.php:100
+* @see app/Http/Controllers/Portal/NewsController.php:109
 * @route '/cari'
 */
 search.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -423,7 +423,7 @@ search.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::search
-* @see app/Http/Controllers/Portal/NewsController.php:100
+* @see app/Http/Controllers/Portal/NewsController.php:109
 * @route '/cari'
 */
 const searchForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -433,7 +433,7 @@ const searchForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::search
-* @see app/Http/Controllers/Portal/NewsController.php:100
+* @see app/Http/Controllers/Portal/NewsController.php:109
 * @route '/cari'
 */
 searchForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -443,7 +443,7 @@ searchForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Portal\NewsController::search
-* @see app/Http/Controllers/Portal/NewsController.php:100
+* @see app/Http/Controllers/Portal/NewsController.php:109
 * @route '/cari'
 */
 searchForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

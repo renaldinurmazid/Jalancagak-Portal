@@ -3,111 +3,122 @@
 namespace App\Http\Controllers\Portal;
 
 use App\Http\Controllers\Controller;
-use App\Support\Portal\DummyNews;
+use App\Models\Article;
+use App\Models\Category;
+use App\Models\Tag;
+use App\Support\Portal\Ads;
+use App\Support\Portal\Feed;
+use App\Support\Portal\Present;
+use App\Support\Portal\Query;
+use App\Support\Portal\Visitor;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
-/**
- * @phpstan-import-type Article from DummyNews
- */
 class NewsController extends Controller
 {
     private const PER_PAGE = 5;
 
+    private const TIMELINE_STEP = 7;
+
     public function latest(Request $request): Response
     {
-        $category = $this->queryString($request, 'kategori');
-        $category = array_key_exists($category, DummyNews::SECTIONS) ? $category : '';
+        $category = Feed::category(Query::text($request, 'kategori'));
+        $shown = Query::shown($request, self::TIMELINE_STEP);
 
-        $articles = DummyNews::all()
-            ->when($category !== '', fn (Collection $articles) => $articles->filter(
-                fn (array $article): bool => collect($article['sections'])->contains($category),
-            ));
+        $articles = Feed::latestArticles()
+            ->when($category, fn (Builder $query) => $query->whereIn('category_id', $category?->selfAndDescendantIds() ?? []))
+            // Satu lebih banyak untuk tahu apakah masih ada sisanya.
+            ->limit($shown + 1)
+            ->get();
 
         return Inertia::render('portal/latest', [
-            'category' => $category,
-            'categories' => collect(DummyNews::SECTIONS)
-                ->except('wisata')
-                ->map(fn (string $name, string $slug): array => ['name' => $name, 'slug' => $slug])
-                ->values(),
+            'category' => $category->slug ?? '',
+            'categories' => array_values(Feed::menu()->map(fn (Category $item) => Present::category($item))->all()),
             'articles' => array_map(
-                fn (array $card): array => [...$card, 'dayLabel' => $this->dayLabel($card['dayKey'])],
-                DummyNews::cards($articles->values()),
+                fn (array $card): array => [...$card, 'dayLabel' => Present::dayLabel((string) $card['dayKey'])],
+                Present::articles($articles->take($shown)),
             ),
-            ...$this->sidebar(),
+            'nextShown' => $articles->count() > $shown && $shown < Query::MAX_SHOWN ? $shown + self::TIMELINE_STEP : null,
+            ...$this->sidebar($request),
         ]);
     }
 
-    public function show(string $slug): Response
+    public function show(Request $request, string $slug): Response
     {
-        $article = DummyNews::find($slug) ?? abort(404);
+        $article = Feed::articles()->with(['author', 'tags', 'corrections'])->where('slug', $slug)->firstOrFail();
 
-        $related = DummyNews::all()
-            ->where('slug', '!=', $slug)
-            ->sortByDesc(fn (array $other): int => count(array_intersect($article['tags'], $other['tags'])) * 2
-                + count(array_intersect($article['sections'], $other['sections'])))
-            ->take(3)
-            ->values();
+        Visitor::readArticle($request, $article);
+
+        $tagIds = $article->tags->modelKeys();
+        // Paling banyak berbagi tag, lalu serubrik, lalu terbaru.
+        $related = Feed::articles()
+            ->whereKeyNot($article->id)
+            ->withCount(['tags as shared_tags' => fn (Builder $query) => $query->whereIn('tags.id', $tagIds)])
+            ->orderByDesc('shared_tags')
+            ->orderByRaw('case when category_id = ? then 0 else 1 end', [$article->category_id])
+            ->orderByDesc('published_at')
+            ->limit(3)
+            ->get();
 
         return Inertia::render('portal/news-show', [
-            'activeNav' => $article['sections'][0],
-            'article' => DummyNews::detail($article),
-            'related' => DummyNews::cards($related),
-            ...$this->sidebar(),
+            'activeNav' => Present::section($article->category)?->slug,
+            'article' => Present::articleDetail($article),
+            'related' => Present::articles($related),
+            'inArticleAd' => Ads::show('in_article', $request),
+            ...$this->sidebar($request),
         ]);
     }
 
     public function category(Request $request, string $slug): Response
     {
-        $name = DummyNews::SECTIONS[$slug] ?? abort(404);
+        $category = Feed::category($slug) ?? abort(404);
 
         return $this->listing(
             $request,
-            DummyNews::all()->filter(fn (array $article): bool => collect($article['sections'])->contains($slug)),
+            Feed::articles()->whereIn('category_id', $category->selfAndDescendantIds()),
             [
-                'activeNav' => $slug,
-                'breadcrumb' => $name,
-                'heading' => $name,
-                'description' => "Kumpulan berita terbaru seputar {$name}.",
-                'baseUrl' => route('news.category', $slug, false),
+                'activeNav' => Present::section($category)?->slug,
+                'breadcrumb' => $category->name,
+                'heading' => $category->name,
+                'description' => $category->description ?: "Kumpulan berita terbaru seputar {$category->name}.",
+                'baseUrl' => route('news.category', $category->slug, false),
             ],
         );
     }
 
     public function tag(Request $request, string $slug): Response
     {
-        $name = DummyNews::tagName($slug) ?? abort(404);
+        $tag = Tag::query()->where('slug', $slug)->firstOrFail();
 
         return $this->listing(
             $request,
-            DummyNews::all()->filter(fn (array $article): bool => collect($article['tags'])->contains($name)),
+            Feed::articles()->whereHas('tags', fn (Builder $query) => $query->whereKey($tag->id)),
             [
-                'activeTag' => $slug,
-                'breadcrumb' => "Tag: {$name}",
-                'heading' => "#{$name}",
-                'description' => $name === 'Transportasi'
-                    ? 'Kumpulan berita transportasi Jawa Barat: angkutan umum, jalur baru, tiket terpadu, dan layanan perjalanan.'
-                    : "Kumpulan berita dengan tag {$name} dari seluruh Jawa Barat.",
-                'baseUrl' => route('news.tag', $slug, false),
+                'activeTag' => $tag->slug,
+                'breadcrumb' => "Tag: {$tag->name}",
+                'heading' => "#{$tag->name}",
+                'description' => $tag->description ?: "Kumpulan berita dengan tag {$tag->name} dari seluruh Jawa Barat.",
+                'baseUrl' => route('news.tag', $tag->slug, false),
             ],
         );
     }
 
     public function search(Request $request): Response
     {
-        $keyword = Str::limit(trim($this->queryString($request, 'q')), 100, '');
+        $keyword = Str::limit(trim(Query::text($request, 'q')), 100, '');
+        $term = '%'.addcslashes($keyword, '%_\\').'%';
 
-        $articles = $keyword === ''
-            ? DummyNews::all()
-            : DummyNews::all()->filter(fn (array $article): bool => Str::contains(
-                implode(' ', [$article['title'], $article['excerpt'], $article['category'], ...$article['tags']]),
-                $keyword,
-                ignoreCase: true,
-            ));
+        $articles = Feed::articles()->when($keyword !== '', fn (Builder $query) => $query->where(
+            fn (Builder $query) => $query
+                ->where('title', 'like', $term)
+                ->orWhere('excerpt', 'like', $term)
+                ->orWhereHas('tags', fn (Builder $query) => $query->where('name', 'like', $term))
+                ->orWhereHas('category', fn (Builder $query) => $query->where('name', 'like', $term))
+                ->orWhereHas('region', fn (Builder $query) => $query->where('name', 'like', $term)),
+        ));
 
         return $this->listing($request, $articles, [
             'breadcrumb' => 'Pencarian',
@@ -123,26 +134,27 @@ class NewsController extends Controller
     /**
      * Halaman daftar berita dengan urutan dan penomoran halaman.
      *
-     * @param  Collection<int, Article>  $articles
-     * @param  array<string, string>  $props
+     * @param  Builder<Article>  $query
+     * @param  array<string, string|null>  $props
      */
-    private function listing(Request $request, Collection $articles, array $props): Response
+    private function listing(Request $request, Builder $query, array $props): Response
     {
-        $sort = $this->queryString($request, 'urutkan') === 'terpopuler' ? 'terpopuler' : 'terbaru';
-
-        if ($sort === 'terpopuler') {
-            $articles = $articles->sortByDesc('comments');
-        }
-
-        $total = $articles->count();
+        $sort = Query::text($request, 'urutkan') === 'terpopuler' ? 'terpopuler' : 'terbaru';
+        $total = (clone $query)->count();
         $lastPage = max(1, (int) ceil($total / self::PER_PAGE));
-        $page = min($lastPage, max(1, (int) $this->queryString($request, 'halaman')));
-        $items = $articles->values()->forPage($page, self::PER_PAGE)->values();
+        $page = min($lastPage, max(1, (int) Query::text($request, 'halaman')));
+
+        $items = $query
+            ->when($sort === 'terpopuler', fn (Builder $query) => $query->orderByDesc('views_count'))
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->forPage($page, self::PER_PAGE)
+            ->get();
 
         return Inertia::render('portal/news-list', [
             ...$props,
             'sort' => $sort,
-            'articles' => DummyNews::cards($items),
+            'articles' => Present::articles($items),
             'pagination' => [
                 'page' => $page,
                 'lastPage' => $lastPage,
@@ -150,38 +162,20 @@ class NewsController extends Controller
                 'to' => ($page - 1) * self::PER_PAGE + $items->count(),
                 'total' => $total,
             ],
-            ...$this->sidebar(),
+            ...$this->sidebar($request),
         ]);
     }
 
-    /**
-     * @return array{trending: list<array<string, mixed>>, popularTags: list<array{name: string, slug: string}>}
-     */
-    private function sidebar(): array
+    /** @return array<string, mixed> */
+    private function sidebar(Request $request): array
     {
         return [
-            'trending' => DummyNews::trending(),
-            'popularTags' => DummyNews::popularTags(),
+            'trending' => Present::articles(Feed::trending()),
+            'popularTags' => Feed::popularTags(),
+            'sidebarAds' => [
+                'top' => Ads::show('sidebar', $request),
+                'bottom' => Ads::show('sidebar_bottom', $request),
+            ],
         ];
-    }
-
-    /** Parameter query berupa teks; nilai lain (mis. array) diabaikan. */
-    private function queryString(Request $request, string $key): string
-    {
-        $value = $request->query($key);
-
-        return is_string($value) ? $value : '';
-    }
-
-    private function dayLabel(string $dayKey): string
-    {
-        $date = Carbon::parse($dayKey, 'Asia/Jakarta');
-        $label = DummyNews::date($dayKey, 'l, j F Y');
-
-        return match (true) {
-            $date->isToday() => "Hari ini · {$label}",
-            $date->isYesterday() => "Kemarin · {$label}",
-            default => $label,
-        };
     }
 }

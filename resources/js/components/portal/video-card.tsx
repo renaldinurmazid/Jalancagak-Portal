@@ -1,11 +1,9 @@
+import { Link } from '@inertiajs/react';
 import { Play } from 'lucide-react';
 import { Meta } from '@/components/portal/article-cards';
-import { demoNotice } from '@/lib/portal';
 import { cn } from '@/lib/utils';
+import { video as videoRoute } from '@/routes/gallery';
 import type { Video } from '@/types/portal';
-
-export const playVideo = () =>
-    demoNotice('Pemutar video belum tersedia untuk data dummy.');
 
 export function PlayButton({ large = false }: { large?: boolean }) {
     return (
@@ -28,10 +26,9 @@ export default function VideoCard({
     inverted?: boolean;
 }) {
     return (
-        <button
-            type="button"
-            onClick={playVideo}
-            className="group flex w-full cursor-pointer flex-col text-left"
+        <Link
+            href={videoRoute(video.slug)}
+            className="group flex w-full flex-col text-left"
         >
             <span className="relative block aspect-[16/10] overflow-hidden rounded">
                 <img
@@ -41,9 +38,11 @@ export default function VideoCard({
                     className="size-full object-cover object-top"
                 />
                 <PlayButton />
-                <span className="absolute right-3 bottom-3 rounded-sm bg-black/75 px-2 py-1 text-xs text-white">
-                    {video.duration}
-                </span>
+                {video.duration && (
+                    <span className="absolute right-3 bottom-3 rounded-sm bg-black/75 px-2 py-1 text-xs text-white">
+                        {video.duration}
+                    </span>
+                )}
             </span>
             <span className="mt-3 block text-[11px] font-medium text-flame uppercase">
                 {video.category}
@@ -64,6 +63,6 @@ export default function VideoCard({
             >
                 <Meta icon="date">{video.date}</Meta>
             </span>
-        </button>
+        </Link>
     );
 }

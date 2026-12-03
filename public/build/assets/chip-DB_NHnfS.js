@@ -1,1 +1,0 @@
-import{n as e}from"./createLucideIcon-BYfTWwjq.js";var t=t=>e(`block cursor-pointer rounded-full border px-4 py-2 text-[13px] transition-colors`,t?`border-flame bg-flame text-white`:`border-gray-200 hover:border-flame hover:text-flame`);export{t};

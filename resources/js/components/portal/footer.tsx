@@ -1,9 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import {
-    bottomLinks,
-    categoryLinks,
-    infoLinks,
-} from '@/components/portal/links';
+import { usePortalLinks } from '@/components/portal/links';
 import { NewsletterForm } from '@/components/portal/newsletter';
 import SocialLinks from '@/components/portal/social-links';
 import { container } from '@/lib/portal';
@@ -11,9 +7,10 @@ import { container } from '@/lib/portal';
 const headingClass = 'mb-4 font-heading text-base font-bold';
 
 export default function PortalFooter() {
-    const { year } = usePage().props.portal;
+    const { year, site, logo, newsletterForm } = usePage().props.portal;
+    const { footerCategoryLinks, infoLinks, bottomLinks } = usePortalLinks();
     const columns = [
-        { title: 'Kategori', links: categoryLinks },
+        { title: 'Kategori', links: footerCategoryLinks },
         { title: 'Informasi', links: infoLinks },
     ];
 
@@ -23,16 +20,14 @@ export default function PortalFooter() {
                 <div className="grid gap-10 pb-10 sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1.17fr]">
                     <div>
                         <img
-                            src="/assets/images/jalancagak-logo-white.svg"
-                            alt="jalancagak.com"
+                            src={logo.dark}
+                            alt={site.name}
                             width={328}
                             height={58}
                             className="h-[52px] w-auto"
                         />
                         <p className="mt-5 mb-6 max-w-[340px] text-sm leading-6 text-gray-300">
-                            jalancagak.com adalah portal berita yang menyajikan
-                            informasi terkini seputar Jawa Barat, dengan cepat,
-                            akurat dan terpercaya.
+                            {site.description}
                         </p>
                         <SocialLinks tone="light" />
                     </div>
@@ -53,17 +48,20 @@ export default function PortalFooter() {
                             </ul>
                         </nav>
                     ))}
-                    <div>
-                        <h2 className={headingClass}>Buletin Harian</h2>
-                        <p className="mb-4 text-sm leading-6 text-gray-300">
-                            Ringkasan berita Jawa Barat, dikirim setiap pagi.
-                        </p>
-                        <NewsletterForm variant="footer" />
-                    </div>
+                    {newsletterForm && (
+                        <div>
+                            <h2 className={headingClass}>Buletin Harian</h2>
+                            <p className="mb-4 text-sm leading-6 text-gray-300">
+                                Ringkasan berita Jawa Barat, dikirim setiap
+                                pagi.
+                            </p>
+                            <NewsletterForm variant="footer" source="footer" />
+                        </div>
+                    )}
                 </div>
                 <div className="flex flex-col gap-4 border-t border-white/15 py-8 text-[13px] text-gray-400 sm:flex-row sm:items-center sm:justify-between">
                     <p>
-                        © {year} jalancagak.com. Seluruh hak cipta dilindungi.
+                        © {year} {site.name}. Seluruh hak cipta dilindungi.
                     </p>
                     <ul className="flex flex-wrap gap-6">
                         {bottomLinks.map((link) => (

@@ -2,7 +2,15 @@
 
 namespace App\Http\Middleware;
 
-use App\Support\Portal\PortalData;
+use App\Cms\CmsMenu;
+use App\Cms\Initials;
+use App\Enums\CommentStatus;
+use App\Enums\ContentStatus;
+use App\Enums\UserRole;
+use App\Models\Article;
+use App\Models\Comment;
+use App\Models\ContactMessage;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -39,11 +47,53 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
-            'portal' => fn () => PortalData::shared(),
+            'cms' => fn () => $this->cms($request),
             'auth' => [
                 'user' => $request->user(),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+        ];
+    }
+
+    /**
+     * @param  array<string, string>  $route
+     * @return array{label: string, href: string}|null
+     */
+    private function notice(int $count, string $label, array $route): ?array
+    {
+        return $count === 0 ? null : [
+            'label' => "{$count} {$label}",
+            'href' => route('admin.resources.index', $route, false),
+        ];
+    }
+
+    /**
+     * Menu admin; hanya dihitung di halaman admin.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function cms(Request $request): ?array
+    {
+        $user = $request->user();
+
+        if (! $user instanceof User || ! $user->canAccessCms() || ! $request->is('dashboard', 'admin/*', 'settings/*')) {
+            return null;
+        }
+
+        $manages = $user->hasRole(UserRole::Admin, UserRole::Editor);
+
+        return [
+            'roleLabel' => (string) $user->role?->label(),
+            'initials' => Initials::of($user->name),
+            'menu' => CmsMenu::for($user),
+            'canSettings' => $user->hasRole(UserRole::Admin),
+            // Angka untuk ikon pesan dan lonceng di bilah atas.
+            'messages' => $manages ? ContactMessage::query()->where('status', 'new')->count() : null,
+            'notices' => $manages ? array_values(array_filter([
+                $this->notice(Comment::query()->where('status', CommentStatus::Pending)->count(), 'komentar menunggu moderasi', ['resource' => 'komentar', 'tab' => 'menunggu']),
+                $this->notice(Article::query()->where('status', ContentStatus::Review)->count(), 'berita menunggu review', ['resource' => 'berita', 'tab' => 'review']),
+                $this->notice(ContactMessage::query()->where('status', 'new')->count(), 'pesan baru', ['resource' => 'pesan']),
+            ])) : [],
         ];
     }
 }
