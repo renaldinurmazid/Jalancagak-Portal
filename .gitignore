@@ -1,3 +1,5 @@
+.DS_Store
+/*.sql
 /.phpunit.cache
 /node_modules
 /public/build
